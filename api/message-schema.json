@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/greemcx-create/a2a-central-hub/blob/main/api/message-schema.json",
+  "title": "A2A Hub Message",
+  "description": "Transport-neutral message envelope. This schema does not implement storage, delivery, authentication, or authorization.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["message_id", "from", "to", "created_at", "project", "task", "status", "content"],
+  "properties": {
+    "message_id": { "type": "string", "format": "uuid" },
+    "from": { "type": "string", "pattern": "^Account [A-Z0-9_-]+$" },
+    "to": { "type": "string", "pattern": "^Account [A-Z0-9_-]+$" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "project": { "type": "string", "maxLength": 200 },
+    "task": { "type": "string", "maxLength": 200 },
+    "status": { "enum": ["pending", "in_progress", "completed", "blocked", "needs_approval"] },
+    "content": { "type": "string", "maxLength": 20000 },
+    "findings": { "type": "array", "items": { "type": "string", "maxLength": 5000 }, "maxItems": 50 },
+    "recommendations": { "type": "array", "items": { "type": "string", "maxLength": 5000 }, "maxItems": 50 },
+    "decisions_required": { "type": "array", "items": { "type": "string", "maxLength": 2000 }, "maxItems": 50 },
+    "handoff_notes": { "type": "string", "maxLength": 10000 }
+  }
+}
